@@ -157,7 +157,7 @@ function startChild(config) {
 	}
 
 	logBuffer = '';
-	pushLog('system', '=== Bắt đầu phiên làm nhiệm vụ mới ===');
+	pushLog('system', config.lang === 'en' ? '=== Starting a new quest session ===' : '=== Bắt đầu phiên làm nhiệm vụ mới ===');
 	setState('starting');
 
 	const env = {
@@ -165,6 +165,7 @@ function startChild(config) {
 		ELECTRON_RUN_AS_NODE: '1',
 		ELECTRON_NO_ATTACH_CONSOLE: '1',
 		TOKEN: token,
+		LANG: config.lang || 'vi',
 	};
 	if (config.webhook && config.webhook.trim()) {
 		env.WEBHOOK_URL = config.webhook.trim();

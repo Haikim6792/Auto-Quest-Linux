@@ -1,11 +1,12 @@
 import { GatewayDispatchEvents } from 'discord-api-types/v10';
 import { ClientQuest } from './src/client';
 import { report } from './src/events';
+import { t } from './src/i18n';
 
 const token = (process.env.TOKEN || '').trim();
 
 if (!token) {
-	report('fatal', { message: 'Thieu TOKEN. Hay nhap token trong GUI.' });
+	report('fatal', { message: t('fatal.no_token') });
 	process.exit(1);
 }
 
@@ -29,17 +30,16 @@ client.once(GatewayDispatchEvents.Ready, async ({ data }) => {
 		id: data.user.id,
 		username: data.user.username,
 	});
-	console.log(`Đã đăng nhập: @${data.user.username}`);
+	console.log(t('login.console', { username: data.user.username }));
 
 	try {
-		console.log('Đang quét danh sách nhiệm vụ trên Discord...');
+		console.log(t('fetching.quests'));
 		await client.fetchQuests(false);
 
-		// Kiểm tra và tự động nhận thưởng cho các nhiệm vụ đã hoàn thành từ trước nhưng chưa nhận thưởng
 		const questsToRedeem = client.questManager!.filterQuestsValidToRedeem();
 		if (questsToRedeem.length > 0) {
 			console.log(
-				`Tìm thấy ${questsToRedeem.length} nhiệm vụ đã hoàn thành nhưng chưa nhận thưởng. Đang nhận thưởng...`,
+				t('redeeming.found', { count: questsToRedeem.length }),
 			);
 			for (const quest of questsToRedeem) {
 				await client.questManager!.redeemQuest(quest);
@@ -50,18 +50,17 @@ client.once(GatewayDispatchEvents.Ready, async ({ data }) => {
 		const questsValid = client.questManager!.filterQuestsValidToDo();
 		report('quests', { total: questsValid.length });
 		console.log(
-			`Tìm thấy ${questsValid.length} nhiệm vụ hợp lệ có thể thực hiện.`,
+			t('valid.found', { count: questsValid.length }),
 		);
 
 		if (questsValid.length === 0) {
-			console.log('Không có nhiệm vụ nào cần làm.');
+			console.log(t('valid.none'));
 			report('finish', {});
 			await shutdown(0);
 			return;
 		}
 
-		// Giai đoạn 1: Đăng ký các nhiệm vụ chưa nhận một cách tuần tự (tránh rate-limit 429)
-		console.log('--- [Giai đoạn 1] Kiểm tra & Đăng ký nhiệm vụ ---');
+		console.log(t('stage1.header'));
 		for (const quest of questsValid) {
 			const questName = quest.config.messages.quest_name;
 			if (!quest.isEnrolledQuest()) {
@@ -69,23 +68,21 @@ client.once(GatewayDispatchEvents.Ready, async ({ data }) => {
 					Boolean(quest.config.task_config_v2.tasks.WATCH_VIDEO_ON_MOBILE) &&
 					!Boolean(quest.config.task_config_v2.tasks.WATCH_VIDEO);
 				console.log(
-					`Đang đăng ký nhiệm vụ "${questName}" (bản ${
-						isAndroid ? 'Android' : 'Desktop'
-					})...`,
+					t('enrolling', {
+						name: questName,
+						platform: isAndroid ? 'Android' : 'Desktop',
+					}),
 				);
 				try {
 					await client.questManager!.acceptQuest(quest, isAndroid);
-					console.log(`Đã đăng ký thành công nhiệm vụ "${questName}".`);
-					// Giãn cách 2.5 giây giữa các lượt đăng ký để bảo đảm an toàn với Discord API
+					console.log(t('enrolled.success', { name: questName }));
 					await new Promise((resolve) => setTimeout(resolve, 2500));
 				} catch (err: any) {
 					const message = err?.message || String(err);
 					if (message.toLowerCase().includes('ratelimit') || err?.status === 429) {
-						console.warn(
-							`[Giới hạn Discord] Tài khoản đang bị Discord giới hạn nhận nhiệm vụ mới qua API (còn ~45 phút).`,
-						);
+						console.warn(t('ratelimit.discord'));
 						console.log(
-							`💡 Gợi ý: Hãy mở Discord lên bấm "Nhận nhiệm vụ" ("Accept Quest") cho "${questName}", bot sẽ tự động làm nhiệm vụ này ngay!`,
+							t('ratelimit.hint', { name: questName }),
 						);
 						report('quest:skip', {
 							name: questName,
@@ -93,17 +90,16 @@ client.once(GatewayDispatchEvents.Ready, async ({ data }) => {
 						});
 					} else {
 						console.warn(
-							`Không thể đăng ký nhiệm vụ "${questName}": ${message}`,
+							t('enroll.error', { name: questName, message }),
 						);
 						report('quest:error', { name: questName, message });
 					}
 				}
 			} else {
-				console.log(`Nhiệm vụ "${questName}" đã được nhận trước đó.`);
+				console.log(t('already.enrolled', { name: questName }));
 			}
 		}
 
-		// Lọc ra các nhiệm vụ sẵn sàng để chạy (đã được đăng ký)
 		const executableQuests = questsValid.filter((q) => q.isEnrolledQuest());
 		if (executableQuests.length === 0) {
 			console.log(
@@ -117,9 +113,9 @@ client.once(GatewayDispatchEvents.Ready, async ({ data }) => {
 			return;
 		}
 
-
-		// Giai đoạn 2: Bắt đầu thực hiện các nhiệm vụ (giãn cách khởi động để không trùng nhịp heartbeat)
-		console.log(`--- [Giai đoạn 2] Bắt đầu thực hiện ${executableQuests.length} nhiệm vụ ---`);
+		console.log(
+			t('stage2.header', { count: executableQuests.length }),
+		);
 		const tasks = executableQuests.map(async (quest, index) => {
 			if (index > 0) {
 				await new Promise((resolve) => setTimeout(resolve, index * 1500));
@@ -129,13 +125,13 @@ client.once(GatewayDispatchEvents.Ready, async ({ data }) => {
 
 		await Promise.allSettled(tasks);
 		report('finish', {});
-		console.log('Đã xử lý xong tất cả nhiệm vụ. Đang đóng kết nối...');
+		console.log(t('all.done'));
 		await shutdown(0);
 
 	} catch (err: any) {
 		const message = err?.message || String(err);
 		report('fatal', { message });
-		console.error('Lỗi khi xử lý nhiệm vụ:', message);
+		console.error(t('error.processing', { message }));
 		await shutdown(1);
 	}
 });
@@ -154,6 +150,6 @@ process.on('SIGTERM', () => void shutdown(0));
 client.connect().catch((err: any) => {
 	const message = err?.message || String(err);
 	report('fatal', { message });
-	console.error('Lỗi kết nối:', message);
+	console.error(t('error.connection', { message }));
 	void shutdown(1);
 });

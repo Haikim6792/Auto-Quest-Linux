@@ -7,6 +7,7 @@ import { QuestManager } from './questManager';
 import { AllQuestsResponse } from './interface';
 import { Constants } from './constants';
 import { Utils } from './utils';
+import { t } from './i18n';
 
 async function makeRequest(
 	url: string,
@@ -61,7 +62,11 @@ export class ClientQuest extends Client {
 		rest.on('rateLimited', (info: any) => {
 			const sec = (info.retryAfter / 1000).toFixed(1);
 			console.warn(
-				`[RateLimit] Discord giới hạn tần suất yêu cầu: ${info.method} ${info.route}. Chờ ${sec}s.`,
+				t('rateLimit.warning', {
+					method: info.method,
+					route: info.route,
+					sec,
+				}),
 			);
 		});
 		const gateway = new WebSocketManager({

@@ -4,6 +4,7 @@ import { report } from './events';
 import type { AllQuestsResponse, QuestTaskConfigType } from './interface';
 import { Quest } from './quest';
 import { Utils } from './utils';
+import { t } from './i18n';
 
 export class QuestManager implements Iterable<Quest> {
 	private readonly quests = new Map<string, Quest>();
@@ -29,7 +30,7 @@ export class QuestManager implements Iterable<Quest> {
 		);
 		if (fetchExcludedQuests && Array.isArray(response.excluded_quests) && response.excluded_quests.length > 0) {
 			console.log(
-				`Tìm thấy ${response.excluded_quests.length} nhiệm vụ phụ/bổ sung. Đang nạp chi tiết...`,
+				t('excluded.found', { count: response.excluded_quests.length }),
 			);
 			for (const quest of response.excluded_quests) {
 				if (quest.id && !questManager.hasQuest(quest.id)) {
@@ -53,13 +54,13 @@ export class QuestManager implements Iterable<Quest> {
 					preview: false,
 				});
 				console.log(
-					`Đã nạp nhiệm vụ bổ sung: "${quest.config.messages.quest_name}".`,
+					t('excluded.loaded', { name: quest.config.messages.quest_name }),
 				);
 				this.quests.set(quest.id, quest);
 			})
 			.catch((err) => {
 				console.warn(
-					`Không thể lấy chi tiết nhiệm vụ bổ sung "${questId}": ${err.message}`,
+					t('excluded.load.error', { id: questId, message: err.message }),
 				);
 			});
 	}
@@ -205,7 +206,7 @@ export class QuestManager implements Iterable<Quest> {
 				() =>
 					reject(
 						new Error(
-							'Hết thời gian chờ phản hồi đăng ký từ Discord (quá 15 giây).',
+							t('enroll.timeout'),
 						),
 					),
 				15000,
@@ -242,7 +243,7 @@ export class QuestManager implements Iterable<Quest> {
 				},
 			)) as any;
 			console.log(
-				`Đã nhận thưởng cho nhiệm vụ "${quest.config.messages.quest_name}"!`,
+				t('reward.claimed', { name: quest.config.messages.quest_name }),
 			);
 			quest.updateUserStatus(res);
 			report('quest:done', { name: quest.config.messages.quest_name });
@@ -256,10 +257,10 @@ export class QuestManager implements Iterable<Quest> {
 				message.toLowerCase().includes('captcha')
 			) {
 				console.log(
-					`Nhiệm vụ "${name}" đã hoàn thành! Discord yêu cầu xác thực captcha để nhận thưởng. Bạn hãy vào app Discord bấm "Nhận phần thưởng" nhé.`,
+					t('reward.captcha', { name }),
 				);
 			} else {
-				console.warn(`Không thể nhận thưởng cho nhiệm vụ "${name}":`, message);
+				console.warn(t('reward.claim.error', { name }), message);
 			}
 		}
 
@@ -272,13 +273,14 @@ export class QuestManager implements Iterable<Quest> {
 			!Boolean(quest.config.task_config_v2.tasks.WATCH_VIDEO);
 		if (!quest.isEnrolledQuest()) {
 			console.log(
-				`Đang đăng ký nhiệm vụ "${questName}" (bản ${
-					isAndroid ? 'Android' : 'Desktop'
-				})...`,
+				t('enrolling.quest', {
+					name: questName,
+					platform: isAndroid ? 'Android' : 'Desktop',
+				}),
 			);
 			try {
 				await this.acceptQuest(quest, isAndroid);
-				console.log(`Đã đăng ký thành công nhiệm vụ "${questName}".`);
+				console.log(t('enrolled.ok', { name: questName }));
 			} catch (err: any) {
 				const message = err?.message || String(err);
 				const isAlreadyEnrolled =
@@ -286,18 +288,18 @@ export class QuestManager implements Iterable<Quest> {
 					message.toLowerCase().includes('already_enrolled');
 				if (isAlreadyEnrolled) {
 					console.log(
-						`Nhiệm vụ "${questName}" đã được đăng ký từ trước. Tiếp tục thực hiện...`,
+						t('enrolled.already', { name: questName }),
 					);
 				} else {
 					console.error(
-						`Không thể đăng ký nhiệm vụ "${questName}": ${message}`,
+						t('enroll.fail', { name: questName, message }),
 					);
 					report('quest:error', { name: questName, message });
 					return;
 				}
 			}
 		} else {
-			console.log(`Đã đăng ký nhiệm vụ "${questName}" trước đó.`);
+			console.log(t('enrolled.before', { name: questName }));
 		}
 		const applicationName = quest.config.application.name;
 		const taskConfig = quest.config.task_config_v2;
@@ -316,7 +318,7 @@ export class QuestManager implements Iterable<Quest> {
 
 		if (!taskName || !taskConfig.tasks[taskName]) {
 			console.warn(
-				`Nhiệm vụ "${questName}" không có dạng cấu hình nhiệm vụ được hỗ trợ.`,
+				t('config.unsupported', { name: questName }),
 			);
 			report('quest:skip', {
 				name: questName,
@@ -369,8 +371,7 @@ export class QuestManager implements Iterable<Quest> {
 			}
 			case 'STREAM_ON_DESKTOP': {
 				console.log(
-					'Loại nhiệm vụ này không còn hỗ trợ. Hãy mở app Discord trên máy để hoàn thành:',
-					questName,
+					t('stream.unsupported', { name: questName }),
 				);
 				report('quest:skip', {
 					name: questName,
@@ -384,8 +385,7 @@ export class QuestManager implements Iterable<Quest> {
 			}
 			default: {
 				console.log(
-					'Loại nhiệm vụ không xác định. Hãy mở app Discord trên máy để hoàn thành:',
-					questName,
+					t('type.unknown', { name: questName }),
 				);
 				report('quest:skip', {
 					name: questName,
@@ -449,12 +449,12 @@ export class QuestManager implements Iterable<Quest> {
 				);
 				quest.updateUserStatus(finalRes as any);
 			}
-			console.log(`Đã hoàn thành nhiệm vụ "${questName}"!`);
+			console.log(t('video.done', { name: questName }));
 			report('quest:done', { name: questName });
 			this.client.emitQuestCompleted(quest.id);
 			await this.redeemQuest(quest);
 		};
-		console.log(`Đang giả lập xem video cho: ${questName}.`);
+		console.log(t('video.simulating', { name: questName }));
 		await fn();
 	}
 
@@ -466,10 +466,9 @@ export class QuestManager implements Iterable<Quest> {
 		applicationName: string,
 	) {
 		const interval = 20;
+		const minutes = Math.ceil(secondsNeeded / 60);
 		console.log(
-			`Bắt đầu giả lập chơi "${applicationName}" cho "${questName}" (thời gian: ${Math.ceil(
-				secondsNeeded / 60,
-			)} phút)...`,
+			t('play.start', { app: applicationName, name: questName, minutes }),
 		);
 		let consecutiveErrors = 0;
 		while (!quest.isCompleted()) {
@@ -490,10 +489,13 @@ export class QuestManager implements Iterable<Quest> {
 				const currentDone =
 					(quest.userStatus?.progress?.[taskName]?.value as number) ||
 					secondsDone;
+				const doneMin = Math.floor(currentDone / 60);
 				console.log(
-					`Đã giả lập game "${applicationName}". Tiến độ: ${Math.floor(
-						currentDone / 60,
-					)}/${Math.ceil(secondsNeeded / 60)} phút.`,
+					t('play.progress', {
+						app: applicationName,
+						done: doneMin,
+						needed: minutes,
+					}),
 				);
 				report('quest:progress', {
 					name: questName,
@@ -504,11 +506,15 @@ export class QuestManager implements Iterable<Quest> {
 				consecutiveErrors++;
 				const msg = err?.message || String(err);
 				console.warn(
-					`[Cảnh báo] Lỗi gửi tín hiệu game "${applicationName}" (${consecutiveErrors}/5): ${msg}`,
+					t('play.warn', {
+						app: applicationName,
+						count: consecutiveErrors,
+						msg,
+					}),
 				);
 				if (consecutiveErrors >= 5) {
 					console.error(
-						`Dừng nhiệm vụ "${questName}" do lỗi gửi tín hiệu quá 5 lần liên tiếp.`,
+						t('play.stop', { name: questName }),
 					);
 					report('quest:error', {
 						name: questName,
@@ -535,7 +541,7 @@ export class QuestManager implements Iterable<Quest> {
 		} catch {
 			/* ignore terminal heartbeat error */
 		}
-		console.log(`Đã hoàn thành nhiệm vụ "${questName}"!`);
+		console.log(t('video.done', { name: questName }));
 		report('quest:done', { name: questName });
 		this.client.emitQuestCompleted(quest.id);
 		await this.redeemQuest(quest);
@@ -549,10 +555,9 @@ export class QuestManager implements Iterable<Quest> {
 	) {
 		const interval = 20;
 		const streamKey = 'call:1:1'; // Todo: call:channel_id:user_id | guild:guild_id:channel_id:user_id
+		const minutes = Math.ceil(secondsNeeded / 60);
 		console.log(
-			`Bắt đầu giả lập hoạt động "${applicationName}" cho "${questName}" (thời gian: ${Math.ceil(
-				secondsNeeded / 60,
-			)} phút)...`,
+			t('activity.start', { app: applicationName, name: questName, minutes }),
 		);
 		let consecutiveErrors = 0;
 		while (!quest.isCompleted()) {
@@ -570,10 +575,13 @@ export class QuestManager implements Iterable<Quest> {
 				const currentDone =
 					(quest.userStatus?.progress?.[taskName]?.value as number) ||
 					secondsDone;
+				const doneMin = Math.floor(currentDone / 60);
 				console.log(
-					`Đã giả lập hoạt động "${applicationName}". Tiến độ: ${Math.floor(
-						currentDone / 60,
-					)}/${Math.ceil(secondsNeeded / 60)} phút.`,
+					t('activity.progress', {
+						app: applicationName,
+						done: doneMin,
+						needed: minutes,
+					}),
 				);
 				report('quest:progress', {
 					name: questName,
@@ -584,11 +592,15 @@ export class QuestManager implements Iterable<Quest> {
 				consecutiveErrors++;
 				const msg = err?.message || String(err);
 				console.warn(
-					`[Cảnh báo] Lỗi gửi tín hiệu hoạt động "${applicationName}" (${consecutiveErrors}/5): ${msg}`,
+					t('activity.warn', {
+						app: applicationName,
+						count: consecutiveErrors,
+						msg,
+					}),
 				);
 				if (consecutiveErrors >= 5) {
 					console.error(
-						`Dừng hoạt động "${questName}" do lỗi tín hiệu quá 5 lần liên tiếp.`,
+						t('activity.stop', { name: questName }),
 					);
 					report('quest:error', {
 						name: questName,
@@ -612,7 +624,7 @@ export class QuestManager implements Iterable<Quest> {
 		} catch {
 			/* ignore terminal heartbeat error */
 		}
-		console.log(`Đã hoàn thành nhiệm vụ "${questName}"!`);
+		console.log(t('video.done', { name: questName }));
 		report('quest:done', { name: questName });
 		this.client.emitQuestCompleted(quest.id);
 		await this.redeemQuest(quest);
@@ -643,14 +655,14 @@ export class QuestManager implements Iterable<Quest> {
 				},
 			},
 		})) as Record<string, any>;
-		console.log(`Đã cấp quyền cho ứng dụng ${applicationName}`);
+		console.log(t('achievement.authorized', { name: applicationName }));
 		const location = res2?.location;
 		let authCode: string | null = null;
 		if (location) {
 			authCode = new URL(location).searchParams.get('code');
 		}
 		if (!authCode) {
-			const message = `Không nhận được mã xác thực cho ứng dụng ${applicationName}. Không thể hoàn thành nhiệm vụ.`;
+			const message = t('achievement.no_code', { name: applicationName });
 			console.error(message);
 			report('quest:error', { name: questName, message });
 			return;
@@ -663,7 +675,7 @@ export class QuestManager implements Iterable<Quest> {
 			this.client,
 		);
 		if (authError || !token) {
-			const message = `Không cấp được token từ Discord Says cho ứng dụng ${applicationName}. Không thể hoàn thành nhiệm vụ.`;
+			const message = t('achievement.no_token', { name: applicationName });
 			console.error(message, authError);
 			report('quest:error', { name: questName, message });
 			return;
@@ -677,7 +689,7 @@ export class QuestManager implements Iterable<Quest> {
 				activityReferrer,
 			);
 		if (progressError || !success) {
-			const message = `Không gửi được tiến độ tới Discord Says cho ứng dụng ${applicationName}. Không thể hoàn thành nhiệm vụ.`;
+			const message = t('achievement.progress.error', { name: applicationName });
 			console.error(message, progressError);
 			report('quest:error', { name: questName, message });
 			return;
@@ -693,10 +705,10 @@ export class QuestManager implements Iterable<Quest> {
 		if (tokenInfo) {
 			try {
 				await this.client.rest.delete(`/oauth2/tokens/${tokenInfo.id}`);
-				console.log(`Đã thu hồi quyền của ứng dụng ${applicationName}`);
+				console.log(t('achievement.deauthorized', { name: applicationName }));
 			} catch (err) {
 				console.error(
-					`Không thể thu hồi quyền của ứng dụng ${applicationName}.`,
+					t('achievement.revoke.error', { name: applicationName }),
 					(err as Error).message,
 				);
 			}
@@ -712,7 +724,7 @@ export class QuestManager implements Iterable<Quest> {
 				progress: {},
 			} as any);
 		}
-		console.log(`Đã hoàn thành nhiệm vụ "${questName}"!`);
+		console.log(t('video.done', { name: questName }));
 		report('quest:done', { name: questName });
 		this.client.emitQuestCompleted(quest.id);
 		await this.redeemQuest(quest);
