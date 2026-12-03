@@ -9,6 +9,51 @@ echo "  AutoQuest - Linux Launcher"
 echo "========================================"
 echo ""
 
+# Phat hien quan ly goi he thong
+detect_pkg_manager() {
+    if command -v apt-get &>/dev/null; then
+        echo "apt"
+    elif command -v dnf &>/dev/null; then
+        echo "dnf"
+    elif command -v yum &>/dev/null; then
+        echo "yum"
+    elif command -v pacman &>/dev/null; then
+        echo "pacman"
+    elif command -v zypper &>/dev/null; then
+        echo "zypper"
+    else
+        echo "unknown"
+    fi
+}
+
+PKG_MANAGER=$(detect_pkg_manager)
+
+# Cau lenh cai dat goi he thong theo tung quan ly
+install_system_pkgs() {
+    local pkgs="$*"
+    case "$PKG_MANAGER" in
+        apt)
+            sudo apt-get update -y && sudo apt-get install -y $pkgs
+            ;;
+        dnf)
+            sudo dnf install -y $pkgs
+            ;;
+        yum)
+            sudo yum install -y $pkgs
+            ;;
+        pacman)
+            sudo pacman -Sy --needed --noconfirm $pkgs
+            ;;
+        zypper)
+            sudo zypper install -y $pkgs
+            ;;
+        *)
+            echo "Khong the tu dong cai dat goi he thong. Vui long cai dat thu cong: $pkgs"
+            return 1
+            ;;
+    esac
+}
+
 # Kiem tra Node.js
 if ! command -v node &>/dev/null; then
     echo "Khong tim thay Node.js. Vui long cai dat Node.js 24+ truoc."
@@ -22,17 +67,66 @@ if [ "$NODE_VERSION" -lt 24 ]; then
     echo "Canh bao: Node.js hien tai la v$(node -v). Khuyen khich dung Node.js 24+."
 fi
 
-echo "[1/5] Kiem tra va cai dat cac thu vien phu dependencies..."
+echo "========================================"
+echo "  Quet cac goi can thiet he thong"
+echo "========================================"
+echo ""
+
+# Cac thu vien can thiet de chay Electron tren Linux
+ELECTRON_LIBS="libgtk-3-0 libnss3 libxss1 libxtst6 libatk1.0-0 libcairo2 libgbm1 libasound2"
+
+MISSING_LIBS=""
+for lib in $ELECTRON_LIBS; do
+    # Kiem tra thu vien co ton tai khong (dpkg/ldconfig)
+    if command -v dpkg-query &>/dev/null; then
+        if ! dpkg-query -W -f='${Status}' "$lib" 2>/dev/null | grep -q "ok installed"; then
+            MISSING_LIBS="$MISSING_LIBS $lib"
+        fi
+    elif command -v ldconfig &>/dev/null; then
+        if ! ldconfig -p 2>/dev/null | grep -q "$lib"; then
+            MISSING_LIBS="$MISSING_LIBS $lib"
+        fi
+    fi
+done
+
+if [ -n "$MISSING_LIBS" ]; then
+    echo "Da phat hien cac thu vien he thong chua cai dat:$MISSING_LIBS"
+    echo ""
+    read -p "Ban co muon tu dong cai dat cac thu vien nay? (can mat khau sudo) [y/N]: " AUTO_INSTALL
+    echo ""
+    if [[ "$AUTO_INSTALL" =~ ^[Yy]$ ]]; then
+        if [ "$PKG_MANAGER" = "unknown" ]; then
+            echo "Khong xac dinh duoc quan ly goi he thong. Vui long cai dat thu cong: $MISSING_LIBS"
+        else
+            echo "Dang cai dat cac thu vien he thong..."
+            install_system_pkgs $MISSING_LIBS || {
+                echo "Cai dat that hoac bi loi. Ban co the tiep tuc, nhung app co the khong chay dung."
+            }
+        fi
+    else
+        echo "Bo qua cai dat thu vien he thong. App co the khong chay neu thieu thu vien."
+    fi
+else
+    echo "Tat ca thu vien he thong can thiet da duoc cai dat."
+fi
+
+echo ""
+echo "========================================"
+echo "  Kiem tra va cai dat cac thu vien phu dependencies"
+echo "========================================"
+echo ""
+
 if [ ! -d node_modules ]; then
+    echo "Chua co node_modules. Dang cai dat npm packages..."
     npm install --foreground-scripts
 else
-    echo "  node_modules da ton co, bo qua cai dat."
+    echo "node_modules da ton co, bo qua cai dat."
 fi
 
 # Dam bao nhi phan Electron duoc tai ve (postinstall co the bi bloc)
 ELECTRON_DIST="node_modules/electron/dist"
 if [ ! -f "$ELECTRON_DIST/electron" ]; then
-    echo "  Da phat hien chua cai dat nhi phan Electron. Dang tai ve..."
+    echo "Da phat hien chua cai dat nhi phan Electron. Dang tai ve..."
     cd node_modules/electron && node install.js || true
     cd "$SCRIPT_DIR"
 fi
@@ -47,13 +141,24 @@ if [ -f "node_modules/electron/path.txt" ]; then
     printf 'electron' > node_modules/electron/path.txt 2>/dev/null || true
 fi
 
-echo "[2/5] Tao icon ung dung..."
+echo ""
+echo "========================================"
+echo "  Tao icon ung dung"
+echo "========================================"
+echo ""
 node tools/make-icon.js || true
 
-echo "[3/5] Bien dich ma nguon bot (TypeScript)..."
+echo ""
+echo "========================================"
+echo "  Bien dich ma nguon bot (TypeScript)"
+echo "========================================"
+echo ""
 npm run build:bot
 
-echo "[4/5] Khoi dong ung dung AutoQuest..."
+echo ""
+echo "========================================"
+echo "  Khoi dong ung dung AutoQuest"
+echo "========================================"
 echo ""
 
 ELECTRON_BIN="node_modules/.bin/electron"

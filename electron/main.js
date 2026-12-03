@@ -25,7 +25,7 @@ let logBuffer = '';
 const configPath = () => path.join(app.getPath('userData'), 'config.json');
 
 function readConfig() {
-	const base = { token: '', webhook: '', remember: true };
+	const base = { token: '', webhook: '', remember: true, lang: 'vi' };
 	try {
 		const raw = fs.readFileSync(configPath(), 'utf8');
 		const parsed = JSON.parse(raw);
@@ -44,14 +44,15 @@ function readConfig() {
 			token,
 			webhook: typeof parsed.webhook === 'string' ? parsed.webhook : '',
 			remember: parsed.remember !== false,
+			lang: typeof parsed.lang === 'string' ? parsed.lang : 'vi',
 		};
 	} catch {
 		return base;
 	}
 }
 
-function writeConfig({ token, webhook, remember }) {
-	const payload = { webhook: webhook || '', remember: remember !== false };
+function writeConfig({ token, webhook, remember, lang }) {
+	const payload = { webhook: webhook || '', remember: remember !== false, lang: lang || 'vi' };
 	if (remember && token) {
 		const buf = safeStorage.isEncryptionAvailable()
 			? safeStorage.encryptString(token)

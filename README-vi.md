@@ -26,7 +26,7 @@ Phiên bản Linux giữ nguyên toàn bộ chức năng lõi, thêm hỗ trợ 
 
 ### Miễn trừ trách nhiệm
 
-Phần mềm này được cung cấp theo tình trạng hiện tại, không có bảo hành gì, biểu Ange hoặc ngầm, bao gồm nhưng không giới hạn ở các bảo hành về sự thương mại, phù hợp với một mục đích cụ thể, hoặc không vi phạm quyền. Trong phạm vi tối đa cho phép bởi pháp luật, tác giả hoặc bất kỳ bên nào sửa đổi và/hoặc truyền phần mềm theo điều khoản giấy phép sẽ **không chịu trách nhiệm** đối với bất kỳ thiệt hại nào, bao gồm thiệt hại chung, đặc biệt, tình huống hoặc hậu quả phát sinh từ việc sử dụng hoặc không thể sử dụng phần mềm (kể cả nhưng không giới hạn ở mất dữ liệu, dữ liệu bị sai lệch, hoặc thất bại của phần mềm hoạt động cùng với các chương trình khác), ngay cả khi tác giả hoặc bên đó đã được thông báo về khả năng xảy ra thiệt hại như vậy.
+Phần mềm này được cung cấp theo tình trạng hiện tại, không có bảo hành gì, bao gồm nhưng không giới hạn ở các bảo hành về sự thương mại, phù hợp với một mục đích cụ thể, hoặc không vi phạm quyền. Trong phạm vi tối đa cho phép bởi pháp luật, tác giả hoặc bất kỳ bên nào sửa đổi và/hoặc truyền phần mềm theo điều khoản giấy phép sẽ **không chịu trách nhiệm** đối với bất kỳ thiệt hại nào, bao gồm thiệt hại chung, đặc biệt, tình huống hoặc hậu quả phát sinh từ việc sử dụng hoặc không thể sử dụng phần mềm (kể cả nhưng không giới hạn ở mất dữ liệu, dữ liệu bị sai lệch, hoặc thất bại của phần mềm hoạt động cùng với các chương trình khác), ngay cả khi tác giả hoặc bên đó đã được thông báo về khả năng xảy ra thiệt hại như vậy.
 
 ---
 
@@ -77,17 +77,14 @@ Hoặc chạy trực tiếp:
   ```bash
   sudo apt update && sudo apt install -y nodejs npm
   ```
-- `run.sh` sẽ tự động:
-  1. Kiểm tra và cài đặt các thư viện phụ thuộc (`npm install`)
-  2. Tạo icon ứng dụng
-  3. Biên dịch mã nguồn TypeScript (`npm run build:bot`)
-  4. Khởi động ứng dụng Electron
+- `run.sh` sẽ tự động quét và cài đặt các thư viện hệ thống cần thiết cho Electron, sau đó cài đặt npm packages, tạo icon, biên dịch mã nguồn TypeScript và khởi động ứng dụng.
 
 ### Sử dụng ứng dụng
 1. Dán **Token Discord** của bạn vào ô nhập (hỗ trợ nút **Dán** tự động trích xuất từ bộ nhớ tạm).
 2. *(Tuỳ chọn)* Nhập **Webhook URL** nếu muốn nhận thông báo qua Discord khi hoàn thành quest.
 3. Bấm **Bắt đầu** và theo dõi tiến trình thực hiện.
 4. Bấm **Dừng** bất cứ lúc nào nếu muốn tạm dừng.
+5. Bấm nút chuyển ngôn ngữ ở góc phải trên để đổi giữa tiếng Việt và tiếng Anh.
 
 ---
 

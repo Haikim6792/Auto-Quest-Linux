@@ -6,7 +6,7 @@
 			http-equiv="Content-Security-Policy"
 			content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self';"
 		/>
-		<title>AutoQuest</title>
+		<title data-i18n="appTitle">AutoQuest</title>
 		<link rel="stylesheet" href="styles.css" />
 	</head>
 	<body>
@@ -22,25 +22,26 @@
 					<img src="icon.png" class="logo-img" alt="AutoQuest" />
 				</div>
 				<div class="brand-text">
-					<h1>AutoQuest</h1>
-					<p>Tự động hoàn thành nhiệm vụ Discord trên máy của bạn</p>
+					<h1 data-i18n="appTitle">AutoQuest</h1>
+					<p data-i18n="appSubtitle">Tự động hoàn thành nhiệm vụ Discord trên máy của bạn</p>
 				</div>
 			</div>
+			<button class="ghost-btn" id="btnLang" data-i18n="langEnglish" title data-i18n-title="langToggleTitle">Tiếng Anh</button>
 			<div class="status" id="status" data-state="idle">
 				<span class="dot"></span>
-				<span id="statusText">Sẵn sàng</span>
+				<span id="statusText" data-i18n="statusReady">Sẵn sàng</span>
 			</div>
 		</header>
 
 		<div class="app-scroll" id="appScroll">
 			<main class="layout">
 			<section class="card">
-				<h2 class="card-title">Cấu hình</h2>
+				<h2 class="card-title" data-i18n="configTitle">Cấu hình</h2>
 
 				<div class="field">
 					<label for="token">
-						Token Discord
-						<span class="req">bắt buộc</span>
+						<span data-i18n="labelToken">Token Discord</span>
+						<span class="req" data-i18n="required">bắt buộc</span>
 					</label>
 					<div class="input-wrap">
 						<input
@@ -48,20 +49,18 @@
 							type="password"
 							spellcheck="false"
 							autocomplete="off"
-							placeholder="MTk...xxxx.yyyy.zzzz"
+							placeholder data-i18n-placeholder="tokenPlaceholder"
 						/>
-						<button class="ghost-btn" id="btnPaste" title="Dán từ clipboard">
-							Dán
-						</button>
+						<button class="ghost-btn" id="btnPaste" title data-i18n-title="pasteTitle">Dán</button>
 						<button
 							class="ghost-btn"
 							id="btnToggleToken"
-							title="Hiện / ẩn token"
+							title data-i18n-title="toggleTokenTitle"
 						>
-							Hiện
+							<span data-i18n="btnShow">Hiện</span>
 						</button>
 					</div>
-					<p class="hint" id="tokenHint">
+					<p class="hint" id="tokenHint" data-i18n="tokenHint">
 						Mở Discord trên trình duyệt với DevTools → Network → chọn request
 						<code>/api/v9/users/@me</code> → lấy giá trị
 						<code>Authorization</code> (bỏ chữ <code>Bot</code>).
@@ -70,8 +69,8 @@
 
 				<div class="field">
 					<label for="webhook">
-						Webhook URL
-						<span class="opt">tuỳ chọn</span>
+						<span data-i18n="labelWebhook">Webhook URL</span>
+						<span class="opt" data-i18n="optional">tuỳ chọn</span>
 					</label>
 					<div class="input-wrap">
 						<input
@@ -79,10 +78,10 @@
 							type="text"
 							spellcheck="false"
 							autocomplete="off"
-							placeholder="https://discord.com/api/webhooks/..."
+							placeholder data-i18n-placeholder="webhookPlaceholder"
 						/>
 					</div>
-					<p class="hint">
+					<p class="hint" data-i18n="webhookHint">
 						Nếu điền, ứng dụng sẽ gửi thông báo qua Discord mỗi khi hoàn
 						thành một nhiệm vụ.
 					</p>
@@ -90,25 +89,26 @@
 
 				<label class="check">
 					<input type="checkbox" id="remember" checked />
-					<span>Ghi nhớ cấu hình (mã hoá bằng khoá hệ thống Windows)</span>
+					<span data-i18n="labelRemember">Ghi nhớ cấu hình (mã hoá bằng khoá hệ thống)</span>
 				</label>
 
 				<div class="actions">
 					<button class="btn primary" id="btnStart">
-						<span class="btn-ico">▶</span> Bắt đầu
+						<span class="btn-ico">▶</span> <span data-i18n="btnStart">Bắt đầu</span>
 					</button>
 					<button class="btn danger" id="btnStop" disabled>
-						<span class="btn-ico">■</span> Dừng
+						<span class="btn-ico">■</span> <span data-i18n="btnStop">Dừng</span>
 					</button>
-					<button class="btn ghost" id="btnSave">Lưu cấu hình</button>
+					<button class="btn ghost" id="btnSave"><span data-i18n="btnSave">Lưu cấu hình</span></button>
 				</div>
 
-				<p class="notice">
-					Cảnh báo: tự động hoá vi phạm
+				<p class="notice" data-i18n="noticeTitle">Cảnh báo:</p>
+				<p class="notice" data-i18n="noticeBody">
+					tự động hoá vi phạm
 					<a
 						href="https://discord.com/terms"
 						id="linkTerms"
-						>Điều khoản dịch vụ</a
+					>Điều khoản dịch vụ</a
 					>
 					của Discord và có thể khiến tài khoản bị khoá. Chỉ dùng trên
 					tài khoản phụ, tự chịu trách nhiệm.
@@ -117,14 +117,14 @@
 
 			<section class="card">
 				<div class="card-head">
-					<h2 class="card-title">Nhiệm vụ</h2>
-					<span class="counter" id="questCounter">0 / 0</span>
+					<h2 class="card-title" data-i18n="questsTitle">Nhiệm vụ</h2>
+					<span class="counter" id="questCounter" data-i18n="questCounter">0 / 0</span>
 				</div>
 				<div class="quest-list" id="questList">
 					<div class="empty" id="emptyState">
 						<div class="empty-ico">◇</div>
-						<p>Chưa có nhiệm vụ nào.</p>
-						<span>Nhập token rồi bấm “Bắt đầu”.</span>
+						<p data-i18n="emptyQuest1">Chưa có nhiệm vụ nào.</p>
+						<span data-i18n="emptyQuest2">Nhập token rồi bấm “Bắt đầu”.</span>
 					</div>
 				</div>
 			</section>
@@ -132,23 +132,20 @@
 
 		<section class="card console-card">
 			<div class="card-head">
-				<h2 class="card-title">Nhật ký</h2>
+				<h2 class="card-title" data-i18n="logTitle">Nhật ký</h2>
 				<div class="log-tools">
 					<label class="check small">
 						<input type="checkbox" id="autoScroll" checked />
-						<span>Tự cuộn</span>
+						<span data-i18n="labelAutoScroll">Tự cuộn</span>
 					</label>
-					<button class="ghost-btn" id="btnClearLog">Xóa</button>
-					<button class="ghost-btn" id="btnSaveLog">Tải log</button>
-					<button class="ghost-btn" id="btnOpenFolder">
-						Thư mục dữ liệu
-					</button>
+					<button class="ghost-btn" id="btnClearLog"><span data-i18n="btnClear">Xóa</span></button>
+					<button class="ghost-btn" id="btnSaveLog"><span data-i18n="btnSaveLog">Tải log</span></button>
+					<button class="ghost-btn" id="btnOpenFolder"><span data-i18n="btnOpenFolder">Thư mục dữ liệu</span></button>
 				</div>
 			</div>
 			<div class="console" id="console"></div>
 		</section>
 		</div>
-
 
 		<div class="toast" id="toast"></div>
 
