@@ -21,7 +21,7 @@ Vui lòng đọc file README tương ứng với ngôn ngữ của bạn để x
 
 ```bash
 # 1. Truy cập thư mục dự án
-cd "/home/xdev/Documents/AQL/Autoquest-source - 1"
+cd "thumuccuaban/thumuccuaban"
 
 # 2. Cấp quyền thực thi
 chmod +x run.sh
