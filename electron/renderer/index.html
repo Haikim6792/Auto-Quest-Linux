@@ -51,7 +51,7 @@
 							autocomplete="off"
 							placeholder data-i18n-placeholder="tokenPlaceholder"
 						/>
-						<button class="ghost-btn" id="btnPaste" title data-i18n-title="pasteTitle">Dán</button>
+						<button class="ghost-btn" id="btnPaste" data-i18n="btnPaste" title data-i18n-title="pasteTitle">Dán</button>
 						<button
 							class="ghost-btn"
 							id="btnToggleToken"
@@ -102,17 +102,19 @@
 					<button class="btn ghost" id="btnSave"><span data-i18n="btnSave">Lưu cấu hình</span></button>
 				</div>
 
-				<p class="notice" data-i18n="noticeTitle">Cảnh báo:</p>
-				<p class="notice" data-i18n="noticeBody">
-					tự động hoá vi phạm
-					<a
-						href="https://discord.com/terms"
-						id="linkTerms"
-					>Điều khoản dịch vụ</a
-					>
-					của Discord và có thể khiến tài khoản bị khoá. Chỉ dùng trên
-					tài khoản phụ, tự chịu trách nhiệm.
-				</p>
+				<div class="notice-row">
+					<span class="notice-title" data-i18n="noticeTitle">Cảnh báo:</span>
+					<span class="notice-body" data-i18n-html="noticeBody">
+						tự động hoá vi phạm
+						<a
+							href="https://discord.com/terms"
+							id="linkTerms"
+						>Điều khoản dịch vụ</a
+						>
+						của Discord và có thể khiến tài khoản bị khoá. Chỉ dùng trên
+						tài khoản phụ, tự chịu trách nhiệm.
+					</span>
+				</div>
 			</section>
 
 			<section class="card">

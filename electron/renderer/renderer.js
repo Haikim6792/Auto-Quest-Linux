@@ -65,7 +65,7 @@ const TRANSLATIONS = {
 	vi: {
 		appTitle: 'AutoQuest',
 		appSubtitle: 'Tự động hoàn thành nhiệm vụ Discord trên máy của bạn',
-		langEnglish: 'Tiếng Việt',
+		langEnglish: 'English',
 		langToggleTitle: 'Chuyển sang tiếng Anh',
 		statusReady: 'Sẵn sàng',
 		configTitle: 'Cấu hình',
@@ -75,6 +75,8 @@ const TRANSLATIONS = {
 		pasteTitle: 'Dán từ clipboard',
 		toggleTokenTitle: 'Hiện / ẩn token',
 		btnShow: 'Hiện',
+		btnHide: 'Ẩn',
+		btnPaste: 'Dán',
 		tokenHint: 'Mở Discord trên trình duyệt với DevTools → Network → chọn request /api/v9/users/@me → lấy giá trị Authorization (bỏ chữ Bot).',
 		labelWebhook: 'Webhook URL',
 		optional: 'tuỳ chọn',
@@ -85,7 +87,7 @@ const TRANSLATIONS = {
 		btnStop: 'Dừng',
 		btnSave: 'Lưu cấu hình',
 		noticeTitle: 'Cảnh báo:',
-		noticeBody: 'tự động hoá vi phạm Điều khoản dịch vụ của Discord và có thể khiến tài khoản bị khoá. Chỉ dùng trên tài khoản phụ, tự chịu trách nhiệm.',
+		noticeBody: 'tự động hoá vi phạm <a href="https://discord.com/terms" id="linkTerms">Điều khoản dịch vụ</a> của Discord và có thể khiến tài khoản bị khoá. Chỉ dùng trên tài khoản phụ, tự chịu trách nhiệm.',
 		questsTitle: 'Nhiệm vụ',
 		questCounter: '0 / 0',
 		logTitle: 'Nhật ký',
@@ -119,7 +121,7 @@ const TRANSLATIONS = {
 	en: {
 		appTitle: 'AutoQuest',
 		appSubtitle: 'Automatically complete Discord quests on your machine',
-		langEnglish: 'English',
+		langEnglish: 'Tiếng Việt',
 		langToggleTitle: 'Switch to Vietnamese',
 		statusReady: 'Ready',
 		configTitle: 'Configuration',
@@ -129,6 +131,8 @@ const TRANSLATIONS = {
 		pasteTitle: 'Paste from clipboard',
 		toggleTokenTitle: 'Show / hide token',
 		btnShow: 'Show',
+		btnHide: 'Hide',
+		btnPaste: 'Paste',
 		tokenHint: 'Open Discord in browser with DevTools → Network → select request /api/v9/users/@me → get the Authorization value (remove the word Bot).',
 		labelWebhook: 'Webhook URL',
 		optional: 'optional',
@@ -139,7 +143,7 @@ const TRANSLATIONS = {
 		btnStop: 'Stop',
 		btnSave: 'Save config',
 		noticeTitle: 'Warning:',
-		noticeBody: 'automation may violate Discord Terms of Service and may result in account suspension. Use only on alt accounts, at your own risk.',
+		noticeBody: 'automation may violate <a href="https://discord.com/terms" id="linkTerms">Discord Terms of Service</a> and may result in account suspension. Use only on alt accounts, at your own risk.',
 		questsTitle: 'Quests',
 		questCounter: '0 / 0',
 		logTitle: 'Log',
@@ -195,12 +199,16 @@ function setLang(lang) {
 	document.documentElement.lang = lang === 'vi' ? 'vi' : 'en';
 	document.title = t('appTitle');
 
-	ui.btnLang.textContent = lang === 'vi' ? t('langEnglish') : t('langEnglish');
+	ui.btnLang.textContent = lang === 'vi' ? 'English' : 'Tiếng Việt';
 	ui.btnLang.title = lang === 'vi' ? t('langToggleTitle') : t('langToggleTitle');
 
 	document.querySelectorAll('[data-i18n]').forEach((node) => {
 		const key = node.getAttribute('data-i18n');
 		node.textContent = t(key);
+	});
+	document.querySelectorAll('[data-i18n-html]').forEach((node) => {
+		const key = node.getAttribute('data-i18n-html');
+		node.innerHTML = t(key);
 	});
 	document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
 		const key = node.getAttribute('data-i18n-placeholder');
@@ -437,7 +445,7 @@ ui.btnPaste.addEventListener('click', async () => {
 ui.btnToggleToken.addEventListener('click', () => {
 	const isHidden = ui.token.type === 'password';
 	ui.token.type = isHidden ? 'text' : 'password';
-	ui.btnToggleToken.querySelector('span').textContent = isHidden ? 'Ẩn' : 'Hide';
+	ui.btnToggleToken.querySelector('span').textContent = isHidden ? t('btnHide') : t('btnShow');
 });
 
 ui.btnClearLog.addEventListener('click', () => {
