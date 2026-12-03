@@ -1,8 +1,8 @@
-# AutoQuest — Linux Port
+# AutoQuest — Phiên bản Linux
 
-**AutoQuest** là ứng dụng desktop **chạy 100% local** trên máy tính, sở hữu **giao diện đồ họa (GUI) tiếng Việt** trực quan, giúp tự động hoá việc đăng ký và hoàn thành các **Discord Quests** đang mở. Bạn chỉ cần nhập token, bấm **Bắt đầu**, ứng dụng sẽ tự động xử lý và cập nhật tiến trình theo thời gian thực.
+**AutoQuest** là ứng dụng desktop **chạy hoàn toàn cục bộ** trên máy tính, sở hữu **giao diện đồ họa (GUI) tiếng Việt** trực quan, giúp tự động hoá việc đăng ký và hoàn thành các **Discord Quests** đang mở. Bạn chỉ cần nhập token, bấm **Bắt đầu**, ứng dụng sẽ tự động xử lý và cập nhật tiến trình theo thời gian thực.
 
-Phiên bản này là **port sang Linux**, chạy bằng file `run.sh`.
+Phiên bản này là **phiên bản cho Linux**, chạy bằng file `run.sh`.
 
 ---
 
@@ -22,11 +22,11 @@ Phiên bản Linux giữ nguyên toàn bộ chức năng lõi, thêm hỗ trợ 
 >
 > - **Chỉ dùng trên tài khoản phụ (alt account)**, không dùng tài khoản chính.
 > - **Tự chịu toàn bộ trách nhiệm** về rủi ro tài khoản, mất dữ liệu, hoặc bất kỳ hậu quả nào phát sinh từ việc sử dụng phần mềm này.
-> - Nhà phát triển của port Linux này **không chịu trách nhiệm** bất kỳ hình thức nào đối với việc sử dụng sai mục đích hoặc vi phạm điều khoản của Discord.
+> - Nhà phát triển của phiên bản Linux này **không chịu trách nhiệm** bất kỳ hình thức nào đối với việc sử dụng sai mục đích hoặc vi phạm điều khoản của Discord.
 
-### Miễn trừ trách nhiệm (Disclaimer)
+### Miễn trừ trách nhiệm
 
-Phần mềm này được cung cấp theo dạng **"AS IS"**, không có bảo hành gì, either expres hoặc ngầm, bao gồm nhưng không giới hạn ở các bảo hành về sự commerçant, phù hợp với một mục đích cụ thể, hoặc không vi phạm quyền.Trong phạm vi tối đa cho phép bởi pháp luật, tác giả hoặc bất kỳ bên nào sửa đổi và/hoặc truyền phần mềm theo điều khoản giấy phép sẽ **không chịu trách nhiệm** đối với bất kỳ thiệt hại nào, bao gồm thiệt hại chung, đặc biệt, tình huống hoặc天后 quả phát sinh từ việc sử dụng hoặc không thể sử dụng phần mềm (kể cả nhưng không giới hạn ở mất dữ liệu, dữ liệu bị sai lệch, hoặc thất bại của phần mềm hoạt động cùng với các chương trình khác), ngay cả khi tác giả hoặc bên đó đã được thông báo về khả năng xảy ra thiệt hại như vậy.
+Phần mềm này được cung cấp theo tình trạng hiện tại, không có bảo hành gì, biểu Ange hoặc ngầm, bao gồm nhưng không giới hạn ở các bảo hành về sự thương mại, phù hợp với một mục đích cụ thể, hoặc không vi phạm quyền. Trong phạm vi tối đa cho phép bởi pháp luật, tác giả hoặc bất kỳ bên nào sửa đổi và/hoặc truyền phần mềm theo điều khoản giấy phép sẽ **không chịu trách nhiệm** đối với bất kỳ thiệt hại nào, bao gồm thiệt hại chung, đặc biệt, tình huống hoặc hậu quả phát sinh từ việc sử dụng hoặc không thể sử dụng phần mềm (kể cả nhưng không giới hạn ở mất dữ liệu, dữ liệu bị sai lệch, hoặc thất bại của phần mềm hoạt động cùng với các chương trình khác), ngay cả khi tác giả hoặc bên đó đã được thông báo về khả năng xảy ra thiệt hại như vậy.
 
 ---
 
@@ -35,11 +35,11 @@ Phần mềm này được cung cấp theo dạng **"AS IS"**, không có bảo 
 - 🖥️ **Giao diện hiện đại, dễ dùng:** Không cần cấu hình file `.env` hay cài đặt môi trường phức tạp. Nhập token và chạy ngay chỉ với 1 click qua `run.sh`.
 - ⚡ **Tự động làm nhiều loại nhiệm vụ:**
   - `WATCH_VIDEO` / `WATCH_VIDEO_ON_MOBILE`: Tự động giả lập xem video hoàn thành nhanh.
-  - `PLAY_ON_DESKTOP` / `PLAY_ON_XBOX` / `PLAY_ON_PLAYSTATION`: Tự động gửi tín hiệu giả lập chơi game trên PC/Console đủ thời lượng yêu cầu.
+  - `PLAY_ON_DESKTOP` / `PLAY_ON_XBOX` / `PLAY_ON_PLAYSTATION`: Tự động gửi tín hiệu giả lập chơi game trên máy tính/Console đủ thời lượng yêu cầu.
   - `PLAY_ACTIVITY` / `ACHIEVEMENT_IN_ACTIVITY`: Tự động hoàn thành các nhiệm vụ hoạt động và thành tựu trong Discord.
-- 🎁 **Tự động nhận quà (Claim Rewards):** Tự động nhận thưởng ngay sau khi làm xong hoặc nhận thưởng cho các quest đã hoàn thành trước đó.
-- 🛡️ **Xử lý giới hạn tần suất thông minh (Anti-RateLimit):** Tự động kiểm soát tần suất gọi API, không làm treo ứng dụng khi Discord giới hạn lượt nhận quest mới.
-- 🔒 **Bảo mật token:** Token được mã hoá an toàn bằng khóa bảo mật của hệ thống (DPAPI trên Windows, keytar/secret storage trên Linux), không lưu mật mã dưới dạng văn bản thô.
+- 🎁 **Tự động nhận quà:** Tự động nhận thưởng ngay sau khi làm xong hoặc nhận thưởng cho các quest đã hoàn thành trước đó.
+- 🛡️ **Xử lý giới hạn tần suất thông minh:** Tự động kiểm soát tần suất gọi API, không làm treo ứng dụng khi Discord giới hạn lượt nhận quest mới.
+- 🔒 **Bảo mật token:** Token được mã hoá an toàn bằng khóa bảo mật của hệ thống, không lưu mật mã dưới dạng văn bản thô.
 - 🔔 **Hỗ trợ Discord Webhook:** Tùy chọn gửi thông báo tự động về kênh Discord của bạn khi hoàn thành mỗi nhiệm vụ.
 
 ---
@@ -84,7 +84,7 @@ Hoặc chạy trực tiếp:
   4. Khởi động ứng dụng Electron
 
 ### Sử dụng ứng dụng
-1. Dán **Token Discord** của bạn vào ô nhập (hỗ trợ nút **Dán** tự động trích xuất từ clipboard).
+1. Dán **Token Discord** của bạn vào ô nhập (hỗ trợ nút **Dán** tự động trích xuất từ bộ nhớ tạm).
 2. *(Tuỳ chọn)* Nhập **Webhook URL** nếu muốn nhận thông báo qua Discord khi hoàn thành quest.
 3. Bấm **Bắt đầu** và theo dõi tiến trình thực hiện.
 4. Bấm **Dừng** bất cứ lúc nào nếu muốn tạm dừng.
@@ -122,7 +122,7 @@ window.webpackChunkdiscord_app.pop();
 console.log('%cWorked!', 'font-size: 50px');
 console.log(`%cYou now have your token in the clipboard!`, 'font-size: 16px');
 ```
-5. Token sẽ được copy vào clipboard, dán vào ô Token Discord của AutoQuest.
+5. Token sẽ được copy vào bộ nhớ tạm, dán vào ô Token Discord của AutoQuest.
 
 ---
 
@@ -131,7 +131,7 @@ console.log(`%cYou now have your token in the clipboard!`, 'font-size: 16px');
 | Loại nhiệm vụ | Cơ chế xử lý |
 | :--- | :--- |
 | `WATCH_VIDEO` / `WATCH_VIDEO_ON_MOBILE` | Giả lập xem video tiến độ nhanh |
-| `PLAY_ON_DESKTOP` | Giả lập chơi game trên máy tính (Heartbeat định kỳ) |
+| `PLAY_ON_DESKTOP` | Giả lập chơi game trên máy tính (tín hiệu heartbeat định kỳ) |
 | `PLAY_ON_XBOX` / `PLAY_ON_PLAYSTATION` | Giả lập chơi game trên Console |
 | `PLAY_ACTIVITY` | Giả lập hoạt động cuộc gọi thoại |
 | `ACHIEVEMENT_IN_ACTIVITY` | Cấp quyền và xác nhận hoàn thành thành tựu |
@@ -153,7 +153,7 @@ File đầu ra sẽ nằm trong thư mục `release/`.
 
 ## 5. Giấy phép
 
-Dự án được phân phối dưới giấy phép **GPL-3.0 License**. Chi tiết xem tại file `LICENSE`.
+Dự án được phân phối dưới giấy phép **GPL-3.0**. Chi tiết xem tại file `LICENSE`.
 
 Vì đây là phần mềm mã nguồn mở (GPL-3.0), bạn có quyền tự do:
 - Sử dụng phần mềm cho bất kỳ mục đích nào
@@ -167,11 +167,11 @@ Tuy nhiên, vì bản quyền GPL, mọi bản phân phối hoặc bản sửa �
 
 ## 6. Liên hệ & Đóng góp
 
-Nếu bạn muốn đóng góp vào port Linux này, vui lòng mở **Issue** hoặc gửi **Pull Request** trên repository này.
+Nếu bạn muốn đóng góp vào phiên bản Linux này, vui lòng mở **báo cáo lỗi** hoặc gửi **yêu cầu kéo** trên repository này.
 
 Mã nguồn gốc: https://github.com/tiendung-c/AutoQuest
 
 ---
 
-> [!CAUTION]
+> [!LƯU Ý]
 > Việc tự động hoá trên tài khoản Discord có thể vi phạm Điều khoản dịch vụ của Discord. Chỉ sử dụng trên tài khoản phụ và tự chịu trách nhiệm.
