@@ -33,19 +33,21 @@ install_system_pkgs() {
     local pkgs="$*"
     case "$PKG_MANAGER" in
         apt)
-            sudo apt-get update -y && sudo apt-get install -y $pkgs
+            # libasound2 la goi ao tren Ubuntu 24.04, thay bang libasound2t64
+            pkgs=$(echo "$pkgs" | sed 's/libasound2/libasound2t64/g')
+            sudo apt-get update -y && sudo apt-get install -y $pkgs || true
             ;;
         dnf)
-            sudo dnf install -y $pkgs
+            sudo dnf install -y $pkgs || true
             ;;
         yum)
-            sudo yum install -y $pkgs
+            sudo yum install -y $pkgs || true
             ;;
         pacman)
-            sudo pacman -Sy --needed --noconfirm $pkgs
+            sudo pacman -Sy --needed --noconfirm $pkgs || true
             ;;
         zypper)
-            sudo zypper install -y $pkgs
+            sudo zypper install -y $pkgs || true
             ;;
         *)
             echo "Khong the tu dong cai dat goi he thong. Vui long cai dat thu cong: $pkgs"
@@ -78,8 +80,13 @@ ELECTRON_LIBS="libgtk-3-0 libnss3 libxss1 libxtst6 libatk1.0-0 libcairo2 libgbm1
 MISSING_LIBS=""
 for lib in $ELECTRON_LIBS; do
     # Kiem tra thu vien co ton tai khong (dpkg/ldconfig)
+    # libasound2 la goi ao tren Ubuntu 24.04, kiem tra libasound2t64 thay the
+    check_lib="$lib"
+    if [ "$lib" = "libasound2" ]; then
+        check_lib="libasound2t64"
+    fi
     if command -v dpkg-query &>/dev/null; then
-        if ! dpkg-query -W -f='${Status}' "$lib" 2>/dev/null | grep -q "ok installed"; then
+        if ! dpkg-query -W -f='${Status}' "$check_lib" 2>/dev/null | grep -q "ok installed"; then
             MISSING_LIBS="$MISSING_LIBS $lib"
         fi
     elif command -v ldconfig &>/dev/null; then
