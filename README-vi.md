@@ -57,7 +57,7 @@ Bạn có thể chạy trực tiếp từ mã nguồn qua `run.sh` (không cần
 
 ```bash
 # 1. Truy cập thư mục dự án
-cd "/home/xdev/Documents/AQL/Autoquest-source - 1"
+cd "thumuccuaban/thumuccuaban"
 
 # 2. Cấp quyền thực thi cho run.sh (lần đầu tiên)
 chmod +x run.sh
