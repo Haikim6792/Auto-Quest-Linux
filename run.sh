@@ -9,24 +9,46 @@ echo "  AutoQuest - Linux Launcher"
 echo "========================================"
 echo ""
 
-# Phat hien quan ly goi he thong
-detect_pkg_manager() {
-    if command -v apt-get &>/dev/null; then
-        echo "apt"
-    elif command -v dnf &>/dev/null; then
-        echo "dnf"
-    elif command -v yum &>/dev/null; then
-        echo "yum"
-    elif command -v pacman &>/dev/null; then
-        echo "pacman"
-    elif command -v zypper &>/dev/null; then
-        echo "zypper"
-    else
-        echo "unknown"
-    fi
-}
+# Kiem tra Node.js
+if ! command -v node &>/dev/null; then
+    echo "Khong tim thay Node.js. Vui long cai dat Node.js 24+ truoc."
+    echo "  Ubuntu/Debian: sudo apt update && sudo apt install -y nodejs npm"
+    echo "  Hoac tai tu: https://nodejs.org/"
+    exit 1
+fi
 
-PKG_MANAGER=$(detect_pkg_manager)
+NODE_VERSION=$(node -v | sed 's/v//' | cut -d. -f1)
+if [ "$NODE_VERSION" -lt 24 ]; then
+    echo "Canh bao: Node.js hien tai la v$(node -v). Khuyen khich dung Node.js 24+."
+fi
+
+# =====================================================================
+# MENU CHON QUAN LY GOI HE THONG
+# =====================================================================
+echo "========================================"
+echo "  Chon quan ly goi he thong (Package Manager)"
+echo "========================================"
+echo ""
+echo "1) apt        (Ubuntu, Debian, Linux Mint, ...)"
+echo "2) dnf        (Fedora, RHEL 8+, ...)"
+echo "3) yum        (RHEL 7, CentOS, ...)"
+echo "4) pacman     (Arch Linux, Manjaro, ...)"
+echo "5) zypper     (openSUSE, ...)"
+echo "6) Bo qua     (Khong cai dat thu vien he thong)"
+echo ""
+
+read -p "Nhap lua chon [1-6]: " PKG_CHOICE
+echo ""
+
+case "$PKG_CHOICE" in
+    1) PKG_MANAGER="apt" ;;
+    2) PKG_MANAGER="dnf" ;;
+    3) PKG_MANAGER="yum" ;;
+    4) PKG_MANAGER="pacman" ;;
+    5) PKG_MANAGER="zypper" ;;
+    6) PKG_MANAGER="skip" ;;
+    *) echo "Lua chon khong hop le. Mac dinh bo qua cai dat thu vien he thong."; PKG_MANAGER="skip" ;;
+esac
 
 # Cau lenh cai dat goi he thong theo tung quan ly
 install_system_pkgs() {
@@ -56,19 +78,6 @@ install_system_pkgs() {
     esac
 }
 
-# Kiem tra Node.js
-if ! command -v node &>/dev/null; then
-    echo "Khong tim thay Node.js. Vui long cai dat Node.js 24+ truoc."
-    echo "  Ubuntu/Debian: sudo apt update && sudo apt install -y nodejs npm"
-    echo "  Hoac tai tu: https://nodejs.org/"
-    exit 1
-fi
-
-NODE_VERSION=$(node -v | sed 's/v//' | cut -d. -f1)
-if [ "$NODE_VERSION" -lt 24 ]; then
-    echo "Canh bao: Node.js hien tai la v$(node -v). Khuyen khich dung Node.js 24+."
-fi
-
 echo "========================================"
 echo "  Quet cac goi can thiet he thong"
 echo "========================================"
@@ -96,14 +105,16 @@ for lib in $ELECTRON_LIBS; do
     fi
 done
 
-if [ -n "$MISSING_LIBS" ]; then
+if [ "$PKG_MANAGER" = "skip" ]; then
+    echo "Bo qua cai dat thu vien he thong theo lua chon cua ban."
+elif [ -n "$MISSING_LIBS" ]; then
     echo "Da phat hien cac thu vien he thong chua cai dat:$MISSING_LIBS"
     echo ""
     read -p "Ban co muon tu dong cai dat cac thu vien nay? (can mat khau sudo) [y/N]: " AUTO_INSTALL
     echo ""
     if [[ "$AUTO_INSTALL" =~ ^[Yy]$ ]]; then
-        if [ "$PKG_MANAGER" = "unknown" ]; then
-            echo "Khong xac dinh duoc quan ly goi he thong. Vui long cai dat thu cong: $MISSING_LIBS"
+        if [ "$PKG_MANAGER" = "skip" ] || [ "$PKG_MANAGER" = "" ]; then
+            echo "Chua chon quan ly goi he thong. Vui long cai dat thu cong: $MISSING_LIBS"
         else
             echo "Dang cai dat cac thu vien he thong..."
             install_system_pkgs $MISSING_LIBS || {
