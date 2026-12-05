@@ -59,7 +59,7 @@ You can run directly from source via `run.sh` (no need to package first, no need
 
 ```bash
 # 1. Navigate to the project directory
-cd "/home/xdev/Documents/AQL/Autoquest-source - 1"
+cd "yourfolder/yourfolder"
 
 # 2. Grant execute permission to run.sh (first time only)
 chmod +x run.sh
