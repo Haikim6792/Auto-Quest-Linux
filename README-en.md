@@ -1,8 +1,8 @@
 # AutoQuest — Linux Version
 
-**AutoQuest** is a desktop application that runs **entirely locally** on your machine, featuring a intuitive **graphical user interface (GUI)** to automatically register and complete active **Discord Quests**. Simply enter your token, click **Start**, and the app will automatically process and update progress in real time.
+**AutoQuest** is a desktop application that runs **entirely locally** on your machine, featuring an intuitive **graphical user interface (GUI)** to automatically register and complete active **Discord Quests**. Simply enter your token, click **Start**, and the app will automatically process and update progress in real time.
 
-This is the **Linux version**, launched via the `run.sh` script.
+This is the **Linux version**, launched via the `run.sh` All-in-One script.
 
 ---
 
@@ -12,7 +12,7 @@ This project is ported from the original source code by **tiendung-c**:
 
 > 🔗 **Original source:** https://github.com/tiendung-c/AutoQuest
 
-The Linux version retains all core functionality and adds support for running on Linux (AppImage, deb, tar.gz) plus the `run.sh` launcher.
+The Linux version retains all core functionality and adds support for running on Linux (AppImage, deb, tar.gz) plus the `run.sh` All-in-One launcher.
 
 ---
 
@@ -33,6 +33,8 @@ This software is provided **as-is**, without any warranty, express or implied, i
 ## 🌟 Key Features
 
 - 🖥️ **Modern, easy-to-use interface:** No need to configure `.env` files or set up complex environments. Enter your token and run immediately with one click via `run.sh`.
+- 📦 **All-in-One Launcher (`run.sh`):** Automatically scans and installs Node.js 24+ (via system package manager or direct download from nodejs.org), installs system libraries for Electron, installs npm packages, generates icons, compiles TypeScript source, and launches the application — all in one command.
+- 🔄 **Auto-update:** When running `run.sh`, the app checks GitHub; if a new version is available, it automatically pulls and rebuilds.
 - ⚡ **Automatically completes many quest types:**
   - `WATCH_VIDEO` / `WATCH_VIDEO_ON_MOBILE`: Automatically simulates video watching to complete quickly.
   - `PLAY_ON_DESKTOP` / `PLAY_ON_XBOX` / `PLAY_ON_PLAYSTATION`: Automatically sends simulated gameplay signals on PC/Console for the required duration.
@@ -46,23 +48,23 @@ This software is provided **as-is**, without any warranty, express or implied, i
 
 ## 1. How to Use on Linux
 
-You can run directly from source via `run.sh` (no need to package first):
+You can run directly from source via `run.sh` (no need to package first, no need to pre-install Node.js):
 
 ### System Requirements
-- **Node.js 24+**
-- Linux operating system (Ubuntu/Debian/Fedora/Arch...)
+- Linux operating system (Ubuntu/Debian/Fedora/Arch/openSUSE...)
 - Execute permission on `run.sh`
+- Internet connection (to automatically install Node.js and required libraries)
 
 ### Steps to Run
 
 ```bash
 # 1. Navigate to the project directory
-cd "yourdirectory/yourdirectory"
+cd "/home/xdev/Documents/AQL/Autoquest-source - 1"
 
 # 2. Grant execute permission to run.sh (first time only)
 chmod +x run.sh
 
-# 3. Run the application
+# 3. Run the application (run.sh will automatically scan and install everything needed)
 bash run.sh
 ```
 
@@ -73,11 +75,20 @@ Or run directly:
 ```
 
 ### First Run Notes
-- If Node.js is not installed, `run.sh` will notify you and guide you through installation. On Ubuntu/Debian, you may need the `sudo` password:
+- `run.sh` is an All-in-One launcher: it will automatically:
+  1. Check GitHub and update source code if a new version is available
+  2. Check Node.js (if missing or outdated, it will prompt you to install via package manager or download directly from [nodejs.org](https://nodejs.org/en/download))
+  3. Ask you to select your system package manager (apt, dnf, yum, pacman, zypper) to install Electron libraries
+  4. Install required system libraries (may require `sudo` password)
+  5. Install npm packages
+  6. Generate application icons
+  7. Compile TypeScript source code
+  8. Launch the Electron application
+
+- If you choose to install Node.js via package manager, on Ubuntu/Debian you may need the `sudo` password:
   ```bash
   sudo apt update && sudo apt install -y nodejs npm
   ```
-- `run.sh` will automatically scan and install required system libraries for Electron, then install npm packages, generate icons, compile TypeScript source code, and launch the application.
 
 ### Using the Application
 1. Paste your **Discord Token** into the input field (supports the **Paste** button to extract automatically from clipboard).

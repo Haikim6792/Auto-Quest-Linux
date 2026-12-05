@@ -2,7 +2,7 @@
 
 **AutoQuest** là ứng dụng desktop **chạy hoàn toàn cục bộ** trên máy tính, sở hữu **giao diện đồ họa (GUI) tiếng Việt** trực quan, giúp tự động hoá việc đăng ký và hoàn thành các **Discord Quests** đang mở. Bạn chỉ cần nhập token, bấm **Bắt đầu**, ứng dụng sẽ tự động xử lý và cập nhật tiến trình theo thời gian thực.
 
-Phiên bản này là **phiên bản cho Linux**, chạy bằng file `run.sh`.
+Phiên bản này là **phiên bản cho Linux**, chạy bằng file `run.sh` (All-in-One launcher).
 
 ---
 
@@ -12,7 +12,7 @@ Dự án này được port từ mã nguồn gốc của **tiendung-c**:
 
 > 🔗 **Mã nguồn gốc:** https://github.com/tiendung-c/AutoQuest
 
-Phiên bản Linux giữ nguyên toàn bộ chức năng lõi, thêm hỗ trợ chạy trên hệ điều hành Linux (AppImage, deb, tar.gz) và launcher `run.sh`.
+Phiên bản Linux giữ nguyên toàn bộ chức năng lõi, thêm hỗ trợ chạy trên hệ điều hành Linux (AppImage, deb, tar.gz) và launcher `run.sh` All-in-One.
 
 ---
 
@@ -33,6 +33,8 @@ Phần mềm này được cung cấp theo tình trạng hiện tại, không c�
 ## 🌟 Tính năng nổi bật
 
 - 🖥️ **Giao diện hiện đại, dễ dùng:** Không cần cấu hình file `.env` hay cài đặt môi trường phức tạp. Nhập token và chạy ngay chỉ với 1 click qua `run.sh`.
+- 📦 **Launcher All-in-One (`run.sh`):** Tự động quét và cài đặt Node.js 24+ (từ package manager hoặc tải trực tiếp từ nodejs.org), tự động cài đặt thư viện hệ thống cho Electron, cài npm packages, tạo icon, biên dịch mã nguồn và khởi động ứng dụng — tất cả trong một lệnh.
+- 🔄 **Tự động cập nhật:** Khi chạy `run.sh`, ứng dụng sẽ tự kiểm tra GitHub, nếu có phiên bản mới sẽ tự động pull và rebuild.
 - ⚡ **Tự động làm nhiều loại nhiệm vụ:**
   - `WATCH_VIDEO` / `WATCH_VIDEO_ON_MOBILE`: Tự động giả lập xem video hoàn thành nhanh.
   - `PLAY_ON_DESKTOP` / `PLAY_ON_XBOX` / `PLAY_ON_PLAYSTATION`: Tự động gửi tín hiệu giả lập chơi game trên máy tính/Console đủ thời lượng yêu cầu.
@@ -46,23 +48,23 @@ Phần mềm này được cung cấp theo tình trạng hiện tại, không c�
 
 ## 1. Hướng dẫn sử dụng trên Linux
 
-Bạn có thể chạy trực tiếp từ mã nguồn qua `run.sh` (không cần đóng gói trước):
+Bạn có thể chạy trực tiếp từ mã nguồn qua `run.sh` (không cần đóng gói trước, không cần cài sẵn Node.js):
 
 ### Yêu cầu hệ thống
-- **Node.js 24+**
-- Hệ điều hành Linux (Ubuntu/Debian/Fedora/Arch...)
+- Hệ điều hành Linux (Ubuntu/Debian/Fedora/Arch/openSUSE...)
 - Cấp quyền thực thi cho `run.sh`
+- Kết nối internet (để tự động cài đặt Node.js và các thư viện cần thiết)
 
 ### Các bước chạy
 
 ```bash
 # 1. Truy cập thư mục dự án
-cd "thumuccuaban/thumuccuaban"
+cd "/home/xdev/Documents/AQL/Autoquest-source - 1"
 
 # 2. Cấp quyền thực thi cho run.sh (lần đầu tiên)
 chmod +x run.sh
 
-# 3. Chạy ứng dụng
+# 3. Chạy ứng dụng (run.sh sẽ tự động quét và cài đặt tất cả thứ cần thiết)
 bash run.sh
 ```
 
@@ -73,11 +75,20 @@ Hoặc chạy trực tiếp:
 ```
 
 ### Lưu ý khi chạy lần đầu
-- Nếu chưa cài Node.js, `run.sh` sẽ thông báo và hướng dẫn cài đặt. Trên Ubuntu/Debian bạn có thể cần mật khẩu `sudo` để cài đặt:
+- `run.sh` là launcher All-in-One: nó sẽ tự động:
+  1. Kiểm tra GitHub và cập nhật mã nguồn nếu có phiên bản mới
+  2. Kiểm tra Node.js (nếu chưa có hoặc phiên bản cũ, sẽ hỏi bạn cài từ package manager hoặc tải trực tiếp từ [nodejs.org](https://nodejs.org/en/download))
+  3. Hỏi bạn chọn package manager hệ thống (apt, dnf, yum, pacman, zypper) để cài thư viện Electron
+  4. Cài đặt các thư viện hệ thống cần thiết (có thể yêu cầu mật khẩu `sudo`)
+  5. Cài đặt npm packages
+  6. Tạo icon ứng dụng
+  7. Biên dịch mã nguồn TypeScript
+  8. Khởi động ứng dụng Electron
+
+- Nếu chọn cài Node.js từ package manager, trên Ubuntu/Debian bạn có thể cần mật khẩu `sudo`:
   ```bash
   sudo apt update && sudo apt install -y nodejs npm
   ```
-- `run.sh` sẽ tự động quét và cài đặt các thư viện hệ thống cần thiết cho Electron, sau đó cài đặt npm packages, tạo icon, biên dịch mã nguồn TypeScript và khởi động ứng dụng.
 
 ### Sử dụng ứng dụng
 1. Dán **Token Discord** của bạn vào ô nhập (hỗ trợ nút **Dán** tự động trích xuất từ bộ nhớ tạm).
