@@ -85,10 +85,34 @@ Hoặc chạy trực tiếp:
   7. Biên dịch mã nguồn TypeScript
   8. Khởi động ứng dụng Electron
 
-- Nếu chọn cài Node.js từ package manager, trên Ubuntu/Debian bạn có thể cần mật khẩu `sudo`:
+- Nếu chọn cài Node.js từ package manager, bạn có thể cần mật khẩu `sudo` tùy hệ điều hành:
+
+  **Ubuntu / Debian / Linux Mint:**
   ```bash
   sudo apt update && sudo apt install -y nodejs npm
   ```
+
+  **Fedora / RHEL 8+:**
+  ```bash
+  sudo dnf install -y nodejs npm
+  ```
+
+  **RHEL 7 / CentOS:**
+  ```bash
+  sudo yum install -y nodejs npm
+  ```
+
+  **Arch Linux / Manjaro:**
+  ```bash
+  sudo pacman -Sy --needed --noconfirm nodejs npm
+  ```
+
+  **openSUSE:**
+  ```bash
+  sudo zypper install -y nodejs npm
+  ```
+
+  Hoặc tải trực tiếp từ [nodejs.org](https://nodejs.org/en/download) nếu không muốn dùng package manager.
 
 ### Sử dụng ứng dụng
 1. Dán **Token Discord** của bạn vào ô nhập (hỗ trợ nút **Dán** tự động trích xuất từ bộ nhớ tạm).

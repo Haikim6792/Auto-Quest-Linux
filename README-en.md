@@ -85,10 +85,34 @@ Or run directly:
   7. Compile TypeScript source code
   8. Launch the Electron application
 
-- If you choose to install Node.js via package manager, on Ubuntu/Debian you may need the `sudo` password:
+- If you choose to install Node.js via package manager, you may need the `sudo` password depending on your Linux distribution:
+
+  **Ubuntu / Debian / Linux Mint:**
   ```bash
   sudo apt update && sudo apt install -y nodejs npm
   ```
+
+  **Fedora / RHEL 8+:**
+  ```bash
+  sudo dnf install -y nodejs npm
+  ```
+
+  **RHEL 7 / CentOS:**
+  ```bash
+  sudo yum install -y nodejs npm
+  ```
+
+  **Arch Linux / Manjaro:**
+  ```bash
+  sudo pacman -Sy --needed --noconfirm nodejs npm
+  ```
+
+  **openSUSE:**
+  ```bash
+  sudo zypper install -y nodejs npm
+  ```
+
+  Or download directly from [nodejs.org](https://nodejs.org/en/download) if you prefer not to use a package manager.
 
 ### Using the Application
 1. Paste your **Discord Token** into the input field (supports the **Paste** button to extract automatically from clipboard).

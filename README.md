@@ -38,6 +38,35 @@ Hoặc chạy trực tiếp:
 ./run.sh
 ```
 
+Nếu chọn cài Node.js từ package manager, bạn có thể cần mật khẩu `sudo` tùy hệ điều hành:
+
+**Ubuntu / Debian / Linux Mint:**
+```bash
+sudo apt update && sudo apt install -y nodejs npm
+```
+
+**Fedora / RHEL 8+:**
+```bash
+sudo dnf install -y nodejs npm
+```
+
+**RHEL 7 / CentOS:**
+```bash
+sudo yum install -y nodejs npm
+```
+
+**Arch Linux / Manjaro:**
+```bash
+sudo pacman -Sy --needed --noconfirm nodejs npm
+```
+
+**openSUSE:**
+```bash
+sudo zypper install -y nodejs npm
+```
+
+Hoặc tải trực tiếp từ [nodejs.org](https://nodejs.org/en/download) nếu không muốn dùng package manager.
+
 ---
 
 ## ⚠️ Cảnh báo an toàn
