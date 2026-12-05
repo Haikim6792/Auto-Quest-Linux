@@ -175,6 +175,45 @@ npm run build:bot
 
 echo ""
 echo "========================================"
+echo "  Kiem tra cap nhat tu GitHub"
+echo "========================================"
+echo ""
+
+if git rev-parse --is-inside-work-tree &>/dev/null 2>&1; then
+    REMOTE_URL=$(git remote get-url origin 2>/dev/null || echo "")
+    if [ -n "$REMOTE_URL" ]; then
+        echo "Dang kiem tra cap nhat moi tu GitHub..."
+        git fetch origin --quiet 2>/dev/null || true
+        LOCAL=$(git rev-parse HEAD 2>/dev/null || echo "")
+        REMOTE=$(git rev-parse @{u} 2>/dev/null || echo "")
+        BASE=$(git merge-base HEAD @{u} 2>/dev/null || echo "")
+
+        if [ "$LOCAL" = "$REMOTE" ]; then
+            echo "Ban dang su dung phien ban moi nhat."
+        elif [ "$LOCAL" = "$BASE" ]; then
+            echo "Tim thay phien ban moi tren GitHub. Dang cap nhat..."
+            # Luu thanh phan da sua doi neu co
+            if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+                echo "Phat hien file da sua doi luoc tam. Dang luu tam (stash)..."
+                git stash push -m "AutoQuest auto-update stash $(date)" 2>/dev/null || true
+            fi
+            git pull --ff-only origin main 2>/dev/null || {
+                echo "Khong the tu dong cap nhat. Vui long kiem tra loi git loi xung dot."
+            }
+            echo "Da cap nhat xong. Dang bien dich lai ma nguon..."
+            npm run build:bot 2>/dev/null || true
+        else
+            echo "Ban chuan phat trien phien ban ro nhieu khac remote. Bo qua tu dong cap nhat."
+        fi
+    else
+        echo "Chua cau hinh remote GitHub. Bo qua kiem tra cap nhat."
+    fi
+else
+    echo "Khong phai thu muc git. Bo qua kiem tra cap nhat."
+fi
+
+echo ""
+echo "========================================"
 echo "  Khoi dong ung dung AutoQuest"
 echo "========================================"
 echo ""
